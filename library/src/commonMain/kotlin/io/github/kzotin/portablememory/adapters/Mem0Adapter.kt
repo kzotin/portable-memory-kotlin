@@ -7,6 +7,7 @@ import io.github.kzotin.portablememory.PortableEpisode
 import io.github.kzotin.portablememory.fields
 import io.github.kzotin.portablememory.items
 import io.github.kzotin.portablememory.text
+import io.github.kzotin.portablememory.textOrNull
 import kotlinx.serialization.SerializationException
 import kotlin.time.Clock
 import kotlin.time.Instant
@@ -45,7 +46,7 @@ public object Mem0Adapter {
         if (text.isNullOrBlank()) return null
         val role = memory["role"].text
         val created = foreignTime(memory["created_at"].text) ?: now
-        val id = memory.nonEmptyText("id")
+        val id = memory.textOrNull("id")
         return adapterEpisode(
             id = id,
             text = text,
@@ -60,8 +61,8 @@ public object Mem0Adapter {
             // An LLM extracted the memory from a conversation.
             claimClass = ClaimClass.INFERRED,
             assertedBy = "agent:mem0",
-            actors = listOf("user_id", "agent_id", "actor_id").mapNotNull(memory::nonEmptyText),
-            contextID = memory.nonEmptyText("run_id"),
+            actors = listOf("user_id", "agent_id", "actor_id").mapNotNull(memory::textOrNull),
+            contextID = memory.textOrNull("run_id"),
             categories = memory["categories"].items.orEmpty().mapNotNull { it.text },
             expirationDate = foreignTime(memory["expiration_date"].text),
             speaker = role.takeIf { it == "user" || it == "assistant" },

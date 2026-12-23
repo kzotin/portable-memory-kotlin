@@ -13,7 +13,7 @@ Do the steps in this order. Start a step only when the step before it is done.
   *Done when `signed.mem` verifies, a changed copy fails, and the L2 tests pass.*
 - [x] **6. Add the ingest adapters.** Transfer text first, because it has a byte fixture. Then mem0, ChatGPT and Claude.
   *Done when the transfer fixture matches and the 26 adapter tests pass.*
-- [ ] **7. Add the Open Memory Protocol adapter.**
+- [x] **7. Add the Open Memory Protocol adapter.**
   *Done when its fixture matches in both directions and its 16 tests pass.*
 - [ ] **8. Prepare 0.1.0.** API docs, a README, a sample store, the changelog, the publish setup, the Android smoke test.
   *Done when a local Maven publish works in a sample project.*

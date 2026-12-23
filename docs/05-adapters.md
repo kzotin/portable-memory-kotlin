@@ -104,6 +104,11 @@ This adapter converts a whole bundle to an OMP v0.6 export and back. It reads an
 - A kind name comes from untrusted input and becomes a file name. Accept only `^[A-Za-z][A-Za-z0-9_-]{0,63}$`.
 - An internal in-memory store holds all kinds during the conversion.
 
+Kotlin differs from Python in two cases:
+
+- **A body of a foreign kind that is not one line.** Python writes it as it is, and the bundle then has a broken line. Kotlin writes JSON on one line. It keeps any other text, or an empty body, as an episode and gives a warning.
+- **A `media_type` that is not a string.** Python fails or copies it to `manifest.json`. Kotlin leaves it out of `media_types`. The memory itself keeps it.
+
 ### Checksum of a memory
 
 Join these values, each with a newline after it: `identifier`, `version` if present, `created_at`, `updated_at` if present, `media_type`. Then add the body. The result is `sha256:<hex>`.

@@ -1381,6 +1381,109 @@ public final class io/github/kzotin/portablememory/adapters/Mem0Adapter {
 	public static synthetic fun parseEpisodes$default (Lio/github/kzotin/portablememory/adapters/Mem0Adapter;Ljava/lang/String;Lkotlin/time/Instant;ILjava/lang/Object;)Ljava/util/List;
 }
 
+public final class io/github/kzotin/portablememory/adapters/OMPAdapter {
+	public static final field Companion Lio/github/kzotin/portablememory/adapters/OMPAdapter$Companion;
+	public static final field PROTOCOL_VERSION Ljava/lang/String;
+	public static final field SCHEMA_BASE Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Lokio/FileSystem;JLkotlin/time/Clock;)V
+	public synthetic fun <init> (Lokio/FileSystem;JLkotlin/time/Clock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun fromOMP (Lokio/Path;Lokio/Path;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun fromOMP$default (Lio/github/kzotin/portablememory/adapters/OMPAdapter;Lokio/Path;Lokio/Path;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun memoryObjects (Lokio/Path;Ljava/lang/String;)Ljava/util/List;
+	public static synthetic fun memoryObjects$default (Lio/github/kzotin/portablememory/adapters/OMPAdapter;Lokio/Path;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/List;
+	public final fun toOMP (Lokio/Path;Lokio/Path;Ljava/lang/String;Lkotlin/time/Instant;)Lio/github/kzotin/portablememory/adapters/OMPExportReport;
+	public static synthetic fun toOMP$default (Lio/github/kzotin/portablememory/adapters/OMPAdapter;Lokio/Path;Lokio/Path;Ljava/lang/String;Lkotlin/time/Instant;ILjava/lang/Object;)Lio/github/kzotin/portablememory/adapters/OMPExportReport;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapter$Companion {
+	public final fun ompChecksum (Lio/github/kzotin/portablememory/JsonValue$Object;)Ljava/lang/String;
+}
+
+public abstract class io/github/kzotin/portablememory/adapters/OMPAdapterException : java/lang/Exception {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapterException$BundleInvalid : io/github/kzotin/portablememory/adapters/OMPAdapterException {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getIssues ()Ljava/util/List;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapterException$ChecksumMismatch : io/github/kzotin/portablememory/adapters/OMPAdapterException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getFile ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapterException$FileTooLarge : io/github/kzotin/portablememory/adapters/OMPAdapterException {
+	public fun <init> (Ljava/lang/String;J)V
+	public final fun getFile ()Ljava/lang/String;
+	public final fun getLimit ()J
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapterException$MalformedJSON : io/github/kzotin/portablememory/adapters/OMPAdapterException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getFile ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapterException$ManifestNotAnObject : io/github/kzotin/portablememory/adapters/OMPAdapterException {
+	public fun <init> ()V
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapterException$NoMemoriesFile : io/github/kzotin/portablememory/adapters/OMPAdapterException {
+	public fun <init> (Lokio/Path;Ljava/util/List;)V
+	public final fun getDir ()Lokio/Path;
+	public final fun getTried ()Ljava/util/List;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPAdapterException$NotMemoryObjects : io/github/kzotin/portablememory/adapters/OMPAdapterException {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getFile ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPExportReport {
+	public fun <init> (Lokio/Path;Ljava/lang/String;JJLjava/util/Map;Ljava/lang/String;)V
+	public final fun component1 ()Lokio/Path;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/util/Map;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Lokio/Path;Ljava/lang/String;JJLjava/util/Map;Ljava/lang/String;)Lio/github/kzotin/portablememory/adapters/OMPExportReport;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/adapters/OMPExportReport;Lokio/Path;Ljava/lang/String;JJLjava/util/Map;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/adapters/OMPExportReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecksumsDigest ()Ljava/lang/String;
+	public final fun getCounts ()Ljava/util/Map;
+	public final fun getMemories ()J
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getOutDir ()Lokio/Path;
+	public final fun getTombstones ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OMPImportReport {
+	public fun <init> (Lokio/Path;Ljava/lang/String;Ljava/util/Map;JJJLjava/util/List;)V
+	public final fun component1 ()Lokio/Path;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()J
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Lokio/Path;Ljava/lang/String;Ljava/util/Map;JJJLjava/util/List;)Lio/github/kzotin/portablememory/adapters/OMPImportReport;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/adapters/OMPImportReport;Lokio/Path;Ljava/lang/String;Ljava/util/Map;JJJLjava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/adapters/OMPImportReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getForeign ()J
+	public final fun getNative ()Ljava/util/Map;
+	public final fun getOrigin ()Ljava/lang/String;
+	public final fun getOutBundle ()Lokio/Path;
+	public final fun getPassthrough ()J
+	public final fun getTombstones ()J
+	public final fun getWarnings ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/kzotin/portablememory/adapters/OpenAIAdapter {
 	public static final field INSTANCE Lio/github/kzotin/portablememory/adapters/OpenAIAdapter;
 	public final fun parseEpisodes (Ljava/lang/String;Lkotlin/time/Instant;)Ljava/util/List;

@@ -20,8 +20,9 @@ internal fun adapterEpisode(
     sourceType: String,
     sourceID: String?,
     metadata: Map<String, String>,
-    claimClass: String,
+    claimClass: String?,
     assertedBy: String?,
+    mergedFrom: List<String>? = null,
     actors: List<String> = emptyList(),
     contextID: String? = null,
     categories: List<String> = emptyList(),
@@ -52,6 +53,7 @@ internal fun adapterEpisode(
     speaker = speaker,
     claimClass = claimClass,
     assertedBy = assertedBy,
+    mergedFrom = mergedFrom,
 )
 
 private const val SUMMARY_LENGTH = 120
@@ -63,10 +65,6 @@ private fun randomID(): String = "ep_" + Uuid.random().toHexString().take(16)
 internal fun MutableMap<String, String>.putText(key: String, value: String?) {
     if (!value.isNullOrEmpty()) put(key, value)
 }
-
-/** The text of a field that is not empty. */
-internal fun Map<String, JsonValue>.nonEmptyText(key: String): String? =
-    (get(key) as? JsonValue.Text)?.value?.ifEmpty { null }
 
 /** The first of the fields that has text, also when that text is empty. */
 internal fun Map<String, JsonValue>.firstText(vararg keys: String): String? =

@@ -9,6 +9,7 @@ import io.github.kzotin.portablememory.internal.CodePointOrder
 import io.github.kzotin.portablememory.internal.Timestamps
 import io.github.kzotin.portablememory.items
 import io.github.kzotin.portablememory.text
+import io.github.kzotin.portablememory.textOrNull
 import kotlinx.serialization.SerializationException
 import kotlin.math.floor
 import kotlin.time.Clock
@@ -74,8 +75,8 @@ public object OpenAIAdapter {
 
     private fun episode(turn: Turn, conversation: Map<String, JsonValue>, now: Instant): PortableEpisode {
         val message = turn.message
-        val id = message.nonEmptyText("id")
-        val conversationID = conversation.nonEmptyText("conversation_id") ?: conversation.nonEmptyText("id")
+        val id = message.textOrNull("id")
+        val conversationID = conversation.textOrNull("conversation_id") ?: conversation.textOrNull("id")
         val created = instant(turn.created)
         val metadata = buildMap {
             putText("openai_conversation_id", conversationID)
@@ -106,7 +107,7 @@ public object OpenAIAdapter {
     private fun savedMemory(item: JsonValue, now: Instant): PortableEpisode? {
         val text = item.text ?: item.fields?.firstText("memory", "content", "text")
         if (text.isNullOrBlank()) return null
-        val id = item.fields?.nonEmptyText("id")
+        val id = item.fields?.textOrNull("id")
         return adapterEpisode(
             id = id,
             text = text,
