@@ -30,15 +30,20 @@ public class BundleValidator(
     private val fileSystem: FileSystem = systemFileSystem,
     private val maxFileBytes: Long = MemLimits.DEFAULT_MAX_FILE_BYTES,
 ) {
-    /** Returns all the problems of the bundle. A bad bundle does not cause an exception. */
-    public fun validate(dir: Path): ValidationResult {
+    /**
+     * Returns all the problems of the bundle. A bad bundle does not cause an exception.
+     *
+     * @param trustedKeys when not empty, one of these keys must have signed the bundle
+     */
+    public fun validate(dir: Path, trustedKeys: Collection<PortableVerifyingKey> = emptyList()): ValidationResult {
         val files = BundleFiles(fileSystem, dir, maxFileBytes)
-        val manifestText = when (val file = files.read(BundleLayout.MANIFEST)) {
-            is BundleFile.Content -> file.bytes.utf8()
+        val manifestBytes = when (val file = files.read(BundleLayout.MANIFEST)) {
+            is BundleFile.Content -> file.bytes
             BundleFile.Missing -> return ValidationResult(null, listOf("manifest.json missing"))
             BundleFile.TooLarge -> return ValidationResult(null, listOf("file exceeds size limit: manifest.json"))
             BundleFile.Unsafe -> return ValidationResult(null, listOf("path escapes the bundle: manifest.json"))
         }
+        val manifestText = manifestBytes.utf8()
         val manifest = try {
             MemCodec.decode<MemManifest>(manifestText)
         } catch (_: SerializationException) {
@@ -49,6 +54,7 @@ public class BundleValidator(
         if (major(manifest.format) != major(MemFormat.VERSION)) {
             issues += "major format mismatch: bundle ${manifest.format} vs reader ${MemFormat.VERSION}"
         }
+        if (trustedKeys.isNotEmpty()) signatureIssue(files, manifestBytes, trustedKeys)?.let { issues += it }
         val content = mutableMapOf<String, ByteString>()
         for (entry in manifest.files) {
             when (val file = files.read(entry.path)) {
@@ -78,6 +84,13 @@ public class BundleValidator(
         true
     } catch (_: SerializationException) {
         false
+    }
+
+    private fun signatureIssue(files: BundleFiles, manifest: ByteString, trustedKeys: Collection<PortableVerifyingKey>): String? {
+        val signature = files.read(BundleLayout.SIGNATURE) as? BundleFile.Content
+            ?: return "manifest.sig missing (signature required)"
+        val valid = PortableSigning.verify(signature.bytes.utf8().trim(), manifest, trustedKeys)
+        return if (valid) null else "manifest signature invalid or not signed by a trusted key"
     }
 
     private fun digestIssue(files: BundleFiles, digest: String): String? = when (val file = files.read(BundleLayout.CHECKSUMS)) {

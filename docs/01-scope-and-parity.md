@@ -30,7 +30,7 @@ Type names stay the same as in Swift, unless this table shows a change.
 | `MemLimits.maxFileBytes` (global variable) | `maxFileBytes` parameter | The default is `MemLimits.DEFAULT_MAX_FILE_BYTES` (256 MiB). A parameter avoids global state. |
 | `Hashing.sha256Hex`, `embeddingCacheKey` | same | |
 | `PortableHashable` | `PortableHashable<T>` | The interface needs one copy function, because the records are immutable. |
-| `PortableSigningKey`, `PortableVerifyingKey`, `PortableSigning` | same | |
+| `PortableSigningKey`, `PortableVerifyingKey`, `PortableSigning` | same | `PortableSigningKey.generate()` makes a new key |
 | `Tombstone.signed(by:)`, `signatureIsValid(trusted:)` | `signedBy(key)`, `signatureIsValid(trusted)` | |
 | `Tombstone`, `TombstoneOp`, `DerivedRefs`, `PortableAuditRecord` | same | `DerivedRefs.merge` becomes `plus` and returns a new value. |
 | `JSONValue` | `JsonValue` | A sealed type. See [Canonical JSON](03-canonical-json.md). |

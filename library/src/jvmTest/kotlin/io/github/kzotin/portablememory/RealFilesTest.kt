@@ -4,6 +4,7 @@ import com.networknt.schema.InputFormat
 import com.networknt.schema.SchemaRegistry
 import com.networknt.schema.SpecificationVersion
 import kotlinx.coroutines.test.runTest
+import okio.ByteString.Companion.toByteString
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toOkioPath
@@ -84,7 +85,8 @@ class RealFilesTest {
             passthrough["example.note"] = listOf("""{"id":"note_1"}""")
             seed(episode("ep_～😀", "emoji 😀 and \u2028"), """{"x-small":0.00001,"x-large":12345678901234567890}""")
         }
-        BundleExporter().export(source, samples / "full.mem")
+        val key = PortableSigningKey((0..31).map(Int::toByte).toByteArray().toByteString())
+        BundleExporter().export(source, samples / "full.mem", signingKey = key)
         BundleExporter().export(source, samples / "incremental.mem", ExportMode.INCREMENTAL, CUTOFF)
         BundleExporter().exportEvidencePack(source, samples / "evidence.mem")
 

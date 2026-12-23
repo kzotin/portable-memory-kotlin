@@ -2,11 +2,17 @@ package io.github.kzotin.portablememory
 
 import io.github.kzotin.portablememory.internal.JsonWriter
 import kotlinx.serialization.descriptors.elementNames
+import okio.ByteString.Companion.decodeHex
+import okio.ByteString.Companion.toByteString
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ConformanceVectorsTest {
+    private val keyFile = Repository.json(Repository.vectors / "signing-test-key.json")
+    private val testKey = PortableSigningKey(keyFile["privateKeyHex"].text!!.decodeHex())
+
     @Test
     fun canonicalJSONVectors() {
         val vectors = Repository.json(Repository.vectors / "canonical-json.json")["vectors"].items!!
@@ -18,6 +24,26 @@ class ConformanceVectorsTest {
             assertEquals(fields["canonical"].text, line, name)
             assertEquals(fields["sha256"].text, Hashing.sha256Hex(line), name)
         }
+    }
+
+    @Test
+    fun signedFixtureVerifiesAndRejects() {
+        val bundle = Repository.vectors / "signed.mem"
+        assertTrue(BundleValidator().validate(bundle, listOf(testKey.verifyingKey)).ok)
+        assertFalse(BundleValidator().validate(bundle, listOf(PortableSigningKey.generate().verifyingKey)).ok)
+    }
+
+    @Test
+    fun signedFixtureSignVerifyRoundTrip() {
+        val bundle = Repository.vectors / "signed.mem"
+        assertEquals(keyFile["publicKeyHex"].text, testKey.verifyingKey.hex)
+        val manifest = Repository.read(bundle / "manifest.json")
+        assertTrue(PortableSigning.verify(PortableSigning.detachedToken(manifest, testKey), manifest, listOf(testKey.verifyingKey)))
+        // One changed byte makes the signature of the fixture fail.
+        val token = Repository.text(bundle / "manifest.sig").trim()
+        assertTrue(PortableSigning.verify(token, manifest, listOf(testKey.verifyingKey)))
+        val changed = manifest.toByteArray().also { it[0] = (it[0] + 1).toByte() }.toByteString()
+        assertFalse(PortableSigning.verify(token, changed, listOf(testKey.verifyingKey)))
     }
 
     @Test

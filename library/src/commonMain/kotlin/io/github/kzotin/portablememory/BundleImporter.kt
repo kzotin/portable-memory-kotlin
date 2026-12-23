@@ -19,6 +19,9 @@ public sealed class MemImportException(message: String) : Exception(message) {
     public class ChecksumMismatch(public val file: String) :
         MemImportException("checksum mismatch for $file — bundle is corrupt (integrity failure)")
 
+    /** No trusted key signed the manifest. */
+    public class SignatureInvalid(detail: String) : MemImportException("bundle signature verification failed: $detail")
+
     /** The bundle has embeddings that the store cannot use. */
     public class DimensionMismatch(public val expected: Long, public val got: Long) :
         MemImportException("embedding dimension mismatch: bundle=$got, store=$expected.")
@@ -43,6 +46,7 @@ public class BundleImporter(
     /**
      * @param reembed goes to [PortableMemoryStore.finalizeImport]
      * @param dryRun checks the files and reports the counts of the manifest, without a write
+     * @param trustedKeys when not empty, one of these keys must have signed the bundle
      * @throws MemImportException when the bundle is not complete and correct
      * @throws SerializationException when the manifest or a record does not parse
      */
@@ -51,6 +55,7 @@ public class BundleImporter(
         dir: Path,
         reembed: Boolean = true,
         dryRun: Boolean = false,
+        trustedKeys: Collection<PortableVerifyingKey> = emptyList(),
     ): MemImportReport {
         val files = BundleFiles(fileSystem, dir, maxFileBytes)
         val manifestBytes = when (val file = files.read(BundleLayout.MANIFEST)) {
@@ -58,6 +63,7 @@ public class BundleImporter(
             BundleFile.Missing -> throw MemImportException.ManifestMissing(dir / BundleLayout.MANIFEST)
             else -> throw MemImportException.ChecksumMismatch(BundleLayout.MANIFEST + problem(file))
         }
+        if (trustedKeys.isNotEmpty()) verifySignature(files, manifestBytes, trustedKeys)
         val manifest = MemCodec.decode<MemManifest>(manifestBytes.utf8())
         val content = verifiedContent(files, manifest)
         val storeDim = store.storeInfo().embeddingDim
@@ -112,6 +118,14 @@ public class BundleImporter(
             reembedded = reembedded,
             warnings = warnings,
         )
+    }
+
+    private fun verifySignature(files: BundleFiles, manifest: ByteString, trustedKeys: Collection<PortableVerifyingKey>) {
+        val signature = files.read(BundleLayout.SIGNATURE) as? BundleFile.Content
+            ?: throw MemImportException.SignatureInvalid("manifest.sig missing")
+        if (!PortableSigning.verify(signature.bytes.utf8().trim(), manifest, trustedKeys)) {
+            throw MemImportException.SignatureInvalid("manifest.sig invalid or not signed by a trusted key")
+        }
     }
 
     /**

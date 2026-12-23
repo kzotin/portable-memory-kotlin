@@ -9,7 +9,7 @@ Do the steps in this order. Start a step only when the step before it is done.
   *Done when all canonical JSON vectors and the number tests pass.*
 - [x] **4. Build bundle I/O.** The store interface, path safety, exporter, importer, validator, manifest diagnostics.
   *Done when the 1.0, 1.1, 1.2 and minimal fixtures pass, and Python validates a Kotlin bundle.*
-- [ ] **5. Add trust features.** Signatures, tombstone rules for all kinds, the Evidence Pack.
+- [x] **5. Add trust features.** Signatures, tombstone rules for all kinds, the Evidence Pack.
   *Done when `signed.mem` verifies, a changed copy fails, and the L2 tests pass.*
 - [ ] **6. Add the ingest adapters.** Transfer text first, because it has a byte fixture. Then mem0, ChatGPT and Claude.
   *Done when the transfer fixture matches and the 26 adapter tests pass.*

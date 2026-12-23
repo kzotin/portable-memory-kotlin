@@ -46,7 +46,7 @@ Three small `internal expect` declarations hold all the platform code:
 | Declaration | JVM implementation |
 |---|---|
 | The system file system | `FileSystem.SYSTEM` |
-| Ed25519: public key, sign, verify | Bouncy Castle |
+| Ed25519: new key, public key, sign, verify | Bouncy Castle |
 | The shortest digits of a double | `BigDecimal`, see [Canonical JSON](03-canonical-json.md#numbers) |
 
 A new target needs only these three parts.

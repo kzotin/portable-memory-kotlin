@@ -30,6 +30,7 @@ public class BundleExporter(
      * older bundle as it was.
      *
      * @param since the start of an incremental export. A full export ignores it.
+     * @param signingKey signs the manifest, and with it every file in the bundle
      * @throws IOException when a file operation fails
      */
     public suspend fun export(
@@ -38,6 +39,7 @@ public class BundleExporter(
         mode: ExportMode = ExportMode.FULL,
         since: Instant? = null,
         level: ConformanceLevel = ConformanceLevel.L2,
+        signingKey: PortableSigningKey? = null,
     ): MemManifest {
         val incremental = mode == ExportMode.INCREMENTAL
         val cutoff = since.takeIf { incremental }
@@ -77,11 +79,11 @@ public class BundleExporter(
             bundle.addLines("audit", BundleLayout.AUDIT_LOG, store.exportAuditLog(cutoff).map { MemCodec.line(it) })
         }
 
-        val manifest = bundle.manifest(store.storeInfo(), level, mode, cutoff, CAPABILITIES).copy(
+        val manifest = bundle.manifest(store.storeInfo(), level, mode, cutoff, CAPABILITIES.signed(signingKey)).copy(
             coverage = coverage(episodes),
             scopes = scopes(episodes, contexts),
         )
-        write(dir, bundle, manifest, folders = listOf("items", "audit"))
+        write(dir, bundle, manifest, signingKey, folders = listOf("items", "audit"))
         return manifest
     }
 
@@ -91,24 +93,42 @@ public class BundleExporter(
      *
      * @throws IOException when a file operation fails
      */
-    public suspend fun exportEvidencePack(store: PortableMemoryStore, dir: Path, since: Instant? = null): MemManifest {
+    public suspend fun exportEvidencePack(
+        store: PortableMemoryStore,
+        dir: Path,
+        since: Instant? = null,
+        signingKey: PortableSigningKey? = null,
+    ): MemManifest {
         val bundle = BundleContent()
         bundle.addLines("audit", BundleLayout.AUDIT_LOG, store.exportAuditLog(since).map { MemCodec.line(it) })
         bundle.addLines("tombstone", BundleLayout.TOMBSTONES, store.exportTombstones(since).map { MemCodec.line(it) })
         bundle.addLines("provenanceEdge", BundleLayout.PROVENANCE, store.exportEdges().map { it.nativeLine() })
         val mode = if (since == null) ExportMode.FULL else ExportMode.INCREMENTAL
-        val manifest = bundle.manifest(store.storeInfo(), ConformanceLevel.L3, mode, since, EVIDENCE_CAPABILITIES)
-        write(dir, bundle, manifest, folders = listOf("audit", "provenance"))
+        val capabilities = EVIDENCE_CAPABILITIES.signed(signingKey)
+        val manifest = bundle.manifest(store.storeInfo(), ConformanceLevel.L3, mode, since, capabilities)
+        write(dir, bundle, manifest, signingKey, folders = listOf("audit", "provenance"))
         return manifest
     }
 
-    private fun write(dir: Path, bundle: BundleContent, manifest: MemManifest, folders: List<String>) {
+    private fun List<String>.signed(key: PortableSigningKey?) = if (key == null) this else this + "signed"
+
+    private fun write(
+        dir: Path,
+        bundle: BundleContent,
+        manifest: MemManifest,
+        signingKey: PortableSigningKey?,
+        folders: List<String>,
+    ) {
         for (part in BUNDLE_PARTS) fileSystem.deleteRecursively(dir / part, mustExist = false)
         for (folder in folders) fileSystem.createDirectories(dir / folder)
         fun save(name: String, bytes: ByteString) = fileSystem.write(dir / name) { write(bytes) }
         for ((path, bytes) in bundle.files) save(path, bytes)
         save(BundleLayout.CHECKSUMS, bundle.checksums())
-        save(BundleLayout.MANIFEST, MemCodec.line(manifest).encodeUtf8())
+        val manifestBytes = MemCodec.line(manifest).encodeUtf8()
+        save(BundleLayout.MANIFEST, manifestBytes)
+        if (signingKey != null) {
+            save(BundleLayout.SIGNATURE, "${PortableSigning.detachedToken(manifestBytes, signingKey)}\n".encodeUtf8())
+        }
     }
 
     /** The data files of a new bundle, in memory. */

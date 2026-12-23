@@ -37,9 +37,9 @@ jobs:
           path: build/python-sdk
       - name: Validate the Kotlin bundles with the Python SDK
         run: |
-          for bundle in library/build/sample-bundles/*.mem; do
-            PYTHONPATH=build/python-sdk python3 -m portable_memory.cli validate "$bundle"
-          done
+          python3 -m venv build/venv
+          build/venv/bin/pip install --quiet "cryptography==51.0.1"
+          PYTHONPATH=build/python-sdk build/venv/bin/python scripts/validate_samples.py
 
   conformance-data:
     name: Copied MacPaw folders
