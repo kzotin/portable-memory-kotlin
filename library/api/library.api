@@ -1,0 +1,1142 @@
+public final class io/github/kzotin/portablememory/ClaimClass {
+	public static final field ASSERTED Ljava/lang/String;
+	public static final field IMPORTED Ljava/lang/String;
+	public static final field INFERRED Ljava/lang/String;
+	public static final field INSTANCE Lio/github/kzotin/portablememory/ClaimClass;
+	public static final field MERGED Ljava/lang/String;
+	public static final field OBSERVED Ljava/lang/String;
+	public final fun getAll ()Ljava/util/Set;
+}
+
+public final class io/github/kzotin/portablememory/ConformanceLevel : java/lang/Enum {
+	public static final field Companion Lio/github/kzotin/portablememory/ConformanceLevel$Companion;
+	public static final field L0 Lio/github/kzotin/portablememory/ConformanceLevel;
+	public static final field L1 Lio/github/kzotin/portablememory/ConformanceLevel;
+	public static final field L2 Lio/github/kzotin/portablememory/ConformanceLevel;
+	public static final field L3 Lio/github/kzotin/portablememory/ConformanceLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kzotin/portablememory/ConformanceLevel;
+	public static fun values ()[Lio/github/kzotin/portablememory/ConformanceLevel;
+}
+
+public final class io/github/kzotin/portablememory/ConformanceLevel$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/DerivedRefs {
+	public static final field Companion Lio/github/kzotin/portablememory/DerivedRefs$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;JLjava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;JLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()J
+	public final fun component7 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;JLjava/util/List;)Lio/github/kzotin/portablememory/DerivedRefs;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/DerivedRefs;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;JLjava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/DerivedRefs;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChunkIDs ()Ljava/util/List;
+	public final fun getEdgeIDs ()Ljava/util/List;
+	public final fun getEmbeddingCacheKeys ()Ljava/util/List;
+	public final fun getEntityIDs ()Ljava/util/List;
+	public final fun getEpisodeLinkCount ()J
+	public final fun getFactIDs ()Ljava/util/List;
+	public final fun getSentenceIDs ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun plus (Lio/github/kzotin/portablememory/DerivedRefs;)Lio/github/kzotin/portablememory/DerivedRefs;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/DerivedRefs$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/DerivedRefs$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/DerivedRefs;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/DerivedRefs;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/DerivedRefs$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/ExportMode : java/lang/Enum {
+	public static final field Companion Lio/github/kzotin/portablememory/ExportMode$Companion;
+	public static final field FULL Lio/github/kzotin/portablememory/ExportMode;
+	public static final field INCREMENTAL Lio/github/kzotin/portablememory/ExportMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kzotin/portablememory/ExportMode;
+	public static fun values ()[Lio/github/kzotin/portablememory/ExportMode;
+}
+
+public final class io/github/kzotin/portablememory/ExportMode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/Hashing {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/Hashing;
+	public final fun embeddingCacheKey (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun sha256Hex (Ljava/lang/String;)Ljava/lang/String;
+	public final fun sha256Hex (Lokio/ByteString;)Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/HashingKt {
+	public static final fun contentHashMatches (Lio/github/kzotin/portablememory/PortableHashable;Lkotlinx/serialization/SerializationStrategy;)Z
+	public static final fun withContentHash (Lio/github/kzotin/portablememory/PortableHashable;Lkotlinx/serialization/SerializationStrategy;)Lio/github/kzotin/portablememory/PortableHashable;
+}
+
+public final class io/github/kzotin/portablememory/Interop {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/Interop;
+	public final fun extKey (Lio/github/kzotin/portablememory/PortableRecord;Ljava/lang/String;)Ljava/lang/String;
+	public final fun extractEpisodeExt (Ljava/lang/String;)Ljava/lang/String;
+	public final fun extractExt (Lio/github/kzotin/portablememory/MemKind;Ljava/lang/String;)Ljava/lang/String;
+	public final fun mergeEpisodeExt (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun mergeExt (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun nativeKeys (Lio/github/kzotin/portablememory/MemKind;)Ljava/util/Set;
+}
+
+public abstract interface class io/github/kzotin/portablememory/JsonValue {
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$Array : io/github/kzotin/portablememory/JsonValue {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lio/github/kzotin/portablememory/JsonValue$Array;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/JsonValue$Array;Ljava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/JsonValue$Array;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$Bool : io/github/kzotin/portablememory/JsonValue {
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lio/github/kzotin/portablememory/JsonValue$Bool;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/JsonValue$Bool;ZILjava/lang/Object;)Lio/github/kzotin/portablememory/JsonValue$Bool;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$Int64 : io/github/kzotin/portablememory/JsonValue {
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Lio/github/kzotin/portablememory/JsonValue$Int64;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/JsonValue$Int64;JILjava/lang/Object;)Lio/github/kzotin/portablememory/JsonValue$Int64;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$Null : io/github/kzotin/portablememory/JsonValue {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/JsonValue$Null;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$Number : io/github/kzotin/portablememory/JsonValue {
+	public fun <init> (D)V
+	public final fun component1 ()D
+	public final fun copy (D)Lio/github/kzotin/portablememory/JsonValue$Number;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/JsonValue$Number;DILjava/lang/Object;)Lio/github/kzotin/portablememory/JsonValue$Number;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$Object : io/github/kzotin/portablememory/JsonValue {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lio/github/kzotin/portablememory/JsonValue$Object;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/JsonValue$Object;Ljava/util/Map;ILjava/lang/Object;)Lio/github/kzotin/portablememory/JsonValue$Object;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Ljava/lang/String;)Lio/github/kzotin/portablememory/JsonValue;
+	public final fun getFields ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$Text : io/github/kzotin/portablememory/JsonValue {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/kzotin/portablememory/JsonValue$Text;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/JsonValue$Text;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/JsonValue$Text;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/JsonValue$UInt64 : io/github/kzotin/portablememory/JsonValue {
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-s-VKNKU ()J
+	public final fun copy-VKZWuLQ (J)Lio/github/kzotin/portablememory/JsonValue$UInt64;
+	public static synthetic fun copy-VKZWuLQ$default (Lio/github/kzotin/portablememory/JsonValue$UInt64;JILjava/lang/Object;)Lio/github/kzotin/portablememory/JsonValue$UInt64;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue-s-VKNKU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/MemCodec {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/MemCodec;
+	public final fun decode (Lkotlinx/serialization/DeserializationStrategy;Ljava/lang/String;)Ljava/lang/Object;
+	public final fun line (Lio/github/kzotin/portablememory/JsonValue;)Ljava/lang/String;
+	public final fun line (Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)Ljava/lang/String;
+	public final fun parse (Ljava/lang/String;)Lio/github/kzotin/portablememory/JsonValue;
+}
+
+public final class io/github/kzotin/portablememory/MemCoverage {
+	public static final field Companion Lio/github/kzotin/portablememory/MemCoverage$Companion;
+	public fun <init> (Lkotlin/time/Instant;Lkotlin/time/Instant;)V
+	public final fun component1 ()Lkotlin/time/Instant;
+	public final fun component2 ()Lkotlin/time/Instant;
+	public final fun copy (Lkotlin/time/Instant;Lkotlin/time/Instant;)Lio/github/kzotin/portablememory/MemCoverage;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/MemCoverage;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/Object;)Lio/github/kzotin/portablememory/MemCoverage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Lkotlin/time/Instant;
+	public final fun getTo ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/MemCoverage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/MemCoverage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/MemCoverage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/MemCoverage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemCoverage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemFileEntry {
+	public static final field Companion Lio/github/kzotin/portablememory/MemFileEntry$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;J)Lio/github/kzotin/portablememory/MemFileEntry;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/MemFileEntry;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Lio/github/kzotin/portablememory/MemFileEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytes ()J
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/MemFileEntry$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/MemFileEntry$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/MemFileEntry;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/MemFileEntry;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemFileEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemFormat {
+	public static final field BUNDLE_SUFFIX Ljava/lang/String;
+	public static final field INSTANCE Lio/github/kzotin/portablememory/MemFormat;
+	public static final field SPEC_URL Ljava/lang/String;
+	public static final field VERSION Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/MemImportReport {
+	public static final field Companion Lio/github/kzotin/portablememory/MemImportReport$Companion;
+	public fun <init> ()V
+	public fun <init> (JLjava/util/Map;JJJLjava/util/List;)V
+	public synthetic fun <init> (JLjava/util/Map;JJJLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun component5 ()J
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (JLjava/util/Map;JJJLjava/util/List;)Lio/github/kzotin/portablememory/MemImportReport;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/MemImportReport;JLjava/util/Map;JJJLjava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/MemImportReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApplied ()Ljava/util/Map;
+	public final fun getReembedded ()J
+	public final fun getSkippedIdempotent ()J
+	public final fun getSkippedTombstoned ()J
+	public final fun getTombstonesApplied ()J
+	public final fun getWarnings ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/MemImportReport$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/MemImportReport$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/MemImportReport;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/MemImportReport;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemImportReport$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemKind : java/lang/Enum {
+	public static final field CATEGORY Lio/github/kzotin/portablememory/MemKind;
+	public static final field CHUNK Lio/github/kzotin/portablememory/MemKind;
+	public static final field COMMUNITY Lio/github/kzotin/portablememory/MemKind;
+	public static final field CONTEXT Lio/github/kzotin/portablememory/MemKind;
+	public static final field CORE Lio/github/kzotin/portablememory/MemKind;
+	public static final field Companion Lio/github/kzotin/portablememory/MemKind$Companion;
+	public static final field EDGE Lio/github/kzotin/portablememory/MemKind;
+	public static final field ENTITY Lio/github/kzotin/portablememory/MemKind;
+	public static final field EPISODE Lio/github/kzotin/portablememory/MemKind;
+	public static final field EPISODE_LINK Lio/github/kzotin/portablememory/MemKind;
+	public static final field FACT Lio/github/kzotin/portablememory/MemKind;
+	public static final field FACT_LINK Lio/github/kzotin/portablememory/MemKind;
+	public static final field PREFERENCE Lio/github/kzotin/portablememory/MemKind;
+	public static final field PROCEDURE Lio/github/kzotin/portablememory/MemKind;
+	public static final field RESOURCE Lio/github/kzotin/portablememory/MemKind;
+	public static final field SECRET_REF Lio/github/kzotin/portablememory/MemKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWireName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kzotin/portablememory/MemKind;
+	public static fun values ()[Lio/github/kzotin/portablememory/MemKind;
+}
+
+public final class io/github/kzotin/portablememory/MemKind$Companion {
+	public final fun fromWireName (Ljava/lang/String;)Lio/github/kzotin/portablememory/MemKind;
+	public final fun getImportOrder ()Ljava/util/List;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemLimits {
+	public static final field DEFAULT_MAX_FILE_BYTES J
+	public static final field INSTANCE Lio/github/kzotin/portablememory/MemLimits;
+}
+
+public final class io/github/kzotin/portablememory/MemManifest {
+	public static final field Companion Lio/github/kzotin/portablememory/MemManifest$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/ConformanceLevel;Lkotlin/time/Instant;Lio/github/kzotin/portablememory/ExportMode;Lkotlin/time/Instant;JLjava/lang/String;JZLjava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lio/github/kzotin/portablememory/MemCoverage;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/ConformanceLevel;Lkotlin/time/Instant;Lio/github/kzotin/portablememory/ExportMode;Lkotlin/time/Instant;JLjava/lang/String;JZLjava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lio/github/kzotin/portablememory/MemCoverage;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()Ljava/util/Map;
+	public final fun component13 ()Ljava/util/List;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Lio/github/kzotin/portablememory/MemCoverage;
+	public final fun component16 ()Ljava/util/List;
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lio/github/kzotin/portablememory/ConformanceLevel;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Lio/github/kzotin/portablememory/ExportMode;
+	public final fun component6 ()Lkotlin/time/Instant;
+	public final fun component7 ()J
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/ConformanceLevel;Lkotlin/time/Instant;Lio/github/kzotin/portablememory/ExportMode;Lkotlin/time/Instant;JLjava/lang/String;JZLjava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lio/github/kzotin/portablememory/MemCoverage;Ljava/util/List;Ljava/lang/String;)Lio/github/kzotin/portablememory/MemManifest;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/MemManifest;Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/ConformanceLevel;Lkotlin/time/Instant;Lio/github/kzotin/portablememory/ExportMode;Lkotlin/time/Instant;JLjava/lang/String;JZLjava/util/List;Ljava/util/Map;Ljava/util/List;Ljava/lang/String;Lio/github/kzotin/portablememory/MemCoverage;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/MemManifest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBundleDigest ()Ljava/lang/String;
+	public final fun getCapabilities ()Ljava/util/List;
+	public final fun getConformanceLevel ()Lio/github/kzotin/portablememory/ConformanceLevel;
+	public final fun getCounts ()Ljava/util/Map;
+	public final fun getCoverage ()Lio/github/kzotin/portablememory/MemCoverage;
+	public final fun getCreatedAt ()Lkotlin/time/Instant;
+	public final fun getEmbeddingDim ()J
+	public final fun getEmbeddingModel ()Ljava/lang/String;
+	public final fun getEmbeddingsIncluded ()Z
+	public final fun getExportMode ()Lio/github/kzotin/portablememory/ExportMode;
+	public final fun getFiles ()Ljava/util/List;
+	public final fun getFormat ()Ljava/lang/String;
+	public final fun getGenerator ()Ljava/lang/String;
+	public final fun getSchemaVersion ()J
+	public final fun getScopes ()Ljava/util/List;
+	public final fun getSince ()Lkotlin/time/Instant;
+	public final fun getSpecURL ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/MemManifest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/MemManifest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/MemManifest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/MemManifest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/MemManifest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableAuditRecord {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableAuditRecord$Companion;
+	public fun <init> (Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lkotlin/time/Instant;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/kzotin/portablememory/PortableAuditRecord;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableAuditRecord;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableAuditRecord;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActor ()Ljava/lang/String;
+	public final fun getOp ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getTargetID ()Ljava/lang/String;
+	public final fun getTs ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableAuditRecord$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableAuditRecord$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableAuditRecord;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableAuditRecord;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableAuditRecord$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableCategory : io/github/kzotin/portablememory/PortableRecord {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableCategory$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/kzotin/portablememory/PortableCategory;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableCategory;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableCategory;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableCategory$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableCategory$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableCategory;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableCategory;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableCategory$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableChunk : io/github/kzotin/portablememory/PortableIdentified {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableChunk$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/kzotin/portablememory/PortableChunk;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableChunk;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContextPrefix ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public final fun getPosition ()J
+	public final fun getResourceID ()Ljava/lang/String;
+	public final fun getSensitivity ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableChunk$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableChunk$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableChunk;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableChunk;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableChunk$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/kzotin/portablememory/PortableClaim : io/github/kzotin/portablememory/PortableIdentified {
+	public abstract fun getAssertedBy ()Ljava/lang/String;
+	public abstract fun getClaimClass ()Ljava/lang/String;
+	public abstract fun getMergedFrom ()Ljava/util/List;
+}
+
+public final class io/github/kzotin/portablememory/PortableCommunity : io/github/kzotin/portablememory/PortableIdentified {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableCommunity$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lio/github/kzotin/portablememory/PortableCommunity;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableCommunity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableCommunity;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getMemberEntityIDs ()Ljava/util/List;
+	public final fun getSummary ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableCommunity$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableCommunity$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableCommunity;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableCommunity;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableCommunity$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableContext : io/github/kzotin/portablememory/PortableIdentified {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableContext$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;)Lio/github/kzotin/portablememory/PortableContext;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/time/Instant;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArchived ()Z
+	public final fun getCreatedAt ()Lkotlin/time/Instant;
+	public fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getParentID ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableContext$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableContext$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableContext;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableContext;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableContext$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableCore : io/github/kzotin/portablememory/PortableIdentified {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableCore$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JJ)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun component4 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;JJ)Lio/github/kzotin/portablememory/PortableCore;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableCore;Ljava/lang/String;Ljava/lang/String;JJILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableCore;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCharBudget ()J
+	public final fun getContent ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public final fun getVersion ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableCore$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableCore$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableCore;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableCore;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableCore$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEdge : io/github/kzotin/portablememory/PortableClaim {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableEdge$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;DLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;DLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component13 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun component6 ()Lkotlin/time/Instant;
+	public final fun component7 ()Lkotlin/time/Instant;
+	public final fun component8 ()D
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;DLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lio/github/kzotin/portablememory/PortableEdge;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableEdge;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;DLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableEdge;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAssertedBy ()Ljava/lang/String;
+	public fun getClaimClass ()Ljava/lang/String;
+	public final fun getConfidence ()D
+	public final fun getDstEntityID ()Ljava/lang/String;
+	public final fun getEdgeType ()Ljava/lang/String;
+	public final fun getEvidenceEpisodeIDs ()Ljava/util/List;
+	public fun getId ()Ljava/lang/String;
+	public final fun getIngestionTime ()Lkotlin/time/Instant;
+	public fun getMergedFrom ()Ljava/util/List;
+	public final fun getSrcEntityID ()Ljava/lang/String;
+	public final fun getSupersededBy ()Ljava/lang/String;
+	public final fun getTValidFrom ()Lkotlin/time/Instant;
+	public final fun getTValidTo ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableEdge$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableEdge$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableEdge;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableEdge;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEdge$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEntity : io/github/kzotin/portablememory/PortableClaim {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableEntity$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lkotlin/time/Instant;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lio/github/kzotin/portablememory/PortableEntity;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableEntity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableEntity;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAliases ()Ljava/util/List;
+	public fun getAssertedBy ()Ljava/lang/String;
+	public final fun getCanonicalName ()Ljava/lang/String;
+	public fun getClaimClass ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public fun getMergedFrom ()Ljava/util/List;
+	public final fun getSensitivity ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public final fun getUpdatedAt ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableEntity$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableEntity$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableEntity;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableEntity;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEntity$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEpisode : io/github/kzotin/portablememory/PortableClaim {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableEpisode$Companion;
+	public fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;DDLjava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;JZLkotlin/time/Instant;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;DDLjava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;JZLkotlin/time/Instant;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Lkotlin/time/Instant;
+	public final fun component12 ()Ljava/util/Map;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/util/List;
+	public final fun component15 ()D
+	public final fun component16 ()D
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component18 ()Ljava/lang/String;
+	public final fun component19 ()Lkotlin/time/Instant;
+	public final fun component2 ()Lkotlin/time/Instant;
+	public final fun component20 ()J
+	public final fun component21 ()Z
+	public final fun component22 ()Lkotlin/time/Instant;
+	public final fun component23 ()Ljava/util/List;
+	public final fun component24 ()Ljava/lang/String;
+	public final fun component25 ()Ljava/lang/String;
+	public final fun component26 ()Ljava/lang/String;
+	public final fun component27 ()Ljava/util/List;
+	public final fun component3 ()Lkotlin/time/Instant;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;DDLjava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;JZLkotlin/time/Instant;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lio/github/kzotin/portablememory/PortableEpisode;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableEpisode;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;DDLjava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;JZLkotlin/time/Instant;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableEpisode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessCount ()J
+	public final fun getActors ()Ljava/util/List;
+	public fun getAssertedBy ()Ljava/lang/String;
+	public final fun getCategories ()Ljava/util/List;
+	public fun getClaimClass ()Ljava/lang/String;
+	public final fun getConfidence ()D
+	public final fun getContextID ()Ljava/lang/String;
+	public final fun getDeletedAt ()Lkotlin/time/Instant;
+	public final fun getDetails ()Ljava/lang/String;
+	public final fun getEventTime ()Lkotlin/time/Instant;
+	public final fun getExpirationDate ()Lkotlin/time/Instant;
+	public final fun getExtractionState ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public final fun getImportance ()D
+	public final fun getIngestionTime ()Lkotlin/time/Instant;
+	public final fun getLastAccessed ()Lkotlin/time/Instant;
+	public final fun getLifecycleState ()Ljava/lang/String;
+	public final fun getMentionTime ()Lkotlin/time/Instant;
+	public fun getMergedFrom ()Ljava/util/List;
+	public final fun getMetadata ()Ljava/util/Map;
+	public final fun getPinned ()Z
+	public final fun getSensitivity ()Ljava/lang/String;
+	public final fun getSourceID ()Ljava/lang/String;
+	public final fun getSourceType ()Ljava/lang/String;
+	public final fun getSpeaker ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getVaultRefs ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableEpisode$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableEpisode$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableEpisode;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableEpisode;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEpisode$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEpisodeLink : io/github/kzotin/portablememory/PortableRecord {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableEpisodeLink$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;D)Lio/github/kzotin/portablememory/PortableEpisodeLink;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableEpisodeLink;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableEpisodeLink;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDstEpisodeID ()Ljava/lang/String;
+	public final fun getLinkType ()Ljava/lang/String;
+	public final fun getSrcEpisodeID ()Ljava/lang/String;
+	public final fun getWeight ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableEpisodeLink$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableEpisodeLink$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableEpisodeLink;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableEpisodeLink;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableEpisodeLink$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableFact : io/github/kzotin/portablememory/PortableClaim {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableFact$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;DDLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;DDLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()D
+	public final fun component12 ()D
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Lkotlin/time/Instant;
+	public final fun component15 ()Lkotlin/time/Instant;
+	public final fun component16 ()Lkotlin/time/Instant;
+	public final fun component17 ()Lkotlin/time/Instant;
+	public final fun component18 ()Ljava/lang/String;
+	public final fun component19 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lkotlin/time/Instant;
+	public final fun component8 ()Lkotlin/time/Instant;
+	public final fun component9 ()Lkotlin/time/Instant;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;DDLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lio/github/kzotin/portablememory/PortableFact;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableFact;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;DDLjava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableFact;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAssertedBy ()Ljava/lang/String;
+	public fun getClaimClass ()Ljava/lang/String;
+	public final fun getConfidence ()D
+	public final fun getCreatedAt ()Lkotlin/time/Instant;
+	public final fun getEpisodeID ()Ljava/lang/String;
+	public final fun getEventTime ()Lkotlin/time/Instant;
+	public fun getId ()Ljava/lang/String;
+	public final fun getImportance ()D
+	public final fun getLastReinforcedAt ()Lkotlin/time/Instant;
+	public fun getMergedFrom ()Ljava/util/List;
+	public final fun getObj ()Ljava/lang/String;
+	public final fun getPredicate ()Ljava/lang/String;
+	public final fun getPrunedAt ()Lkotlin/time/Instant;
+	public final fun getReconciledAt ()Lkotlin/time/Instant;
+	public final fun getSpeaker ()Ljava/lang/String;
+	public final fun getSubject ()Ljava/lang/String;
+	public final fun getSupersededBy ()Ljava/lang/String;
+	public final fun getTValidFrom ()Lkotlin/time/Instant;
+	public final fun getTValidTo ()Lkotlin/time/Instant;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableFact$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableFact$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableFact;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableFact;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableFact$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableFactLink : io/github/kzotin/portablememory/PortableRecord {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableFactLink$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;)Lio/github/kzotin/portablememory/PortableFactLink;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableFactLink;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableFactLink;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCreatedAt ()Lkotlin/time/Instant;
+	public final fun getDstFactID ()Ljava/lang/String;
+	public final fun getLinkType ()Ljava/lang/String;
+	public final fun getSrcFactID ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableFactLink$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableFactLink$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableFactLink;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableFactLink;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableFactLink$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/kzotin/portablememory/PortableHashable {
+	public abstract fun copyWithContentHash (Ljava/lang/String;)Lio/github/kzotin/portablememory/PortableHashable;
+	public abstract fun getContentHash ()Ljava/lang/String;
+}
+
+public abstract interface class io/github/kzotin/portablememory/PortableIdentified : io/github/kzotin/portablememory/PortableRecord {
+	public abstract fun getId ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/PortablePreference : io/github/kzotin/portablememory/PortableRecord {
+	public static final field Companion Lio/github/kzotin/portablememory/PortablePreference$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/kzotin/portablememory/PortablePreference;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortablePreference;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortablePreference;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortablePreference$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortablePreference$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortablePreference;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortablePreference;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortablePreference$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableProcedure : io/github/kzotin/portablememory/PortableIdentified {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableProcedure$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;JJLkotlin/time/Instant;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;JJLkotlin/time/Instant;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()J
+	public final fun component6 ()J
+	public final fun component7 ()Lkotlin/time/Instant;
+	public final fun component8 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;JJLkotlin/time/Instant;Z)Lio/github/kzotin/portablememory/PortableProcedure;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableProcedure;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;JJLkotlin/time/Instant;ZILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableProcedure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getFailureCount ()J
+	public fun getId ()Ljava/lang/String;
+	public final fun getLastUsed ()Lkotlin/time/Instant;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSteps ()Ljava/util/List;
+	public final fun getSuccessCount ()J
+	public final fun getTriggerPattern ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableProcedure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableProcedure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableProcedure;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableProcedure;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableProcedure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class io/github/kzotin/portablememory/PortableRecord {
+}
+
+public final class io/github/kzotin/portablememory/PortableResource : io/github/kzotin/portablememory/PortableIdentified {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableResource$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lkotlin/time/Instant;
+	public final fun component8 ()Lkotlin/time/Instant;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;)Lio/github/kzotin/portablememory/PortableResource;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableResource;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableResource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContentHash ()Ljava/lang/String;
+	public final fun getCreated ()Lkotlin/time/Instant;
+	public fun getId ()Ljava/lang/String;
+	public final fun getMimeType ()Ljava/lang/String;
+	public final fun getModified ()Lkotlin/time/Instant;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getUri ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableResource$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableResource$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableResource;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableResource;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableResource$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableSecretRef : io/github/kzotin/portablememory/PortableIdentified {
+	public static final field Companion Lio/github/kzotin/portablememory/PortableSecretRef$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lkotlin/time/Instant;
+	public final fun component8 ()Lkotlin/time/Instant;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;)Lio/github/kzotin/portablememory/PortableSecretRef;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/PortableSecretRef;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/Object;)Lio/github/kzotin/portablememory/PortableSecretRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Ljava/lang/String;
+	public final fun getCreatedAt ()Lkotlin/time/Instant;
+	public final fun getEncryptionMetadata ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getLastAccessed ()Lkotlin/time/Instant;
+	public final fun getPreview ()Ljava/lang/String;
+	public final fun getSensitivity ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/PortableSecretRef$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/PortableSecretRef$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/PortableSecretRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/PortableSecretRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/PortableSecretRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/Tombstone {
+	public static final field Companion Lio/github/kzotin/portablememory/Tombstone$Companion;
+	public fun <init> (Ljava/lang/String;Lio/github/kzotin/portablememory/TombstoneOp;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/DerivedRefs;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lio/github/kzotin/portablememory/TombstoneOp;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/DerivedRefs;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/kzotin/portablememory/TombstoneOp;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Lio/github/kzotin/portablememory/DerivedRefs;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lio/github/kzotin/portablememory/TombstoneOp;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/DerivedRefs;Ljava/lang/String;)Lio/github/kzotin/portablememory/Tombstone;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/Tombstone;Ljava/lang/String;Lio/github/kzotin/portablememory/TombstoneOp;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/lang/String;Lio/github/kzotin/portablememory/DerivedRefs;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/Tombstone;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActor ()Ljava/lang/String;
+	public final fun getDeletedAt ()Lkotlin/time/Instant;
+	public final fun getDerived ()Lio/github/kzotin/portablememory/DerivedRefs;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getOp ()Lio/github/kzotin/portablememory/TombstoneOp;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getSignature ()Ljava/lang/String;
+	public final fun getTargetID ()Ljava/lang/String;
+	public final fun getTargetKind ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/kzotin/portablememory/Tombstone$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/Tombstone$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/kzotin/portablememory/Tombstone;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/kzotin/portablememory/Tombstone;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/Tombstone$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/kzotin/portablememory/TombstoneOp : java/lang/Enum {
+	public static final field Companion Lio/github/kzotin/portablememory/TombstoneOp$Companion;
+	public static final field DELETE Lio/github/kzotin/portablememory/TombstoneOp;
+	public static final field REDACT Lio/github/kzotin/portablememory/TombstoneOp;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/kzotin/portablememory/TombstoneOp;
+	public static fun values ()[Lio/github/kzotin/portablememory/TombstoneOp;
+}
+
+public final class io/github/kzotin/portablememory/TombstoneOp$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

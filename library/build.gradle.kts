@@ -8,6 +8,9 @@ plugins {
 
 kotlin {
     explicitApi()
+    compilerOptions {
+        allWarningsAsErrors = true
+    }
 
     // `checkKotlinAbi` compares the public API with the file in library/api.
     // Run `updateKotlinAbi` after a planned API change.
@@ -26,6 +29,8 @@ kotlin {
         commonMain.dependencies {
             // Okio types are part of the public API.
             api(libs.okio)
+            // The records are @Serializable, so their serializers are part of the public API.
+            api(libs.serialization.core)
             implementation(libs.serialization.json)
         }
         jvmMain.dependencies {

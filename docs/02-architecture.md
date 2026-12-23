@@ -29,7 +29,7 @@ The JVM jar has Java 17 bytecode and runs on Android 8 (API 26) and later.
 | Library | Version | Use |
 |---|---|---|
 | Okio | 3.19.0 | Files, paths, SHA-256, hex, UTF-8 |
-| kotlinx-serialization-json | 1.13.0 | JSON parsing, record mapping |
+| kotlinx-serialization | 1.13.0 | `core`: the record serializers, part of the public API. `json`: the JSON parser. |
 | Bouncy Castle `bcprov-jdk18on` | 1.87 | Ed25519, JVM only |
 
 Test dependencies: `kotlin-test`, `kotlinx-coroutines-test`, `okio-fakefilesystem`, and a JSON Schema validator.
@@ -53,7 +53,7 @@ A new target needs only these three parts.
 
 ## API rules
 
-- The public API uses Kotlin and Okio types only. It uses no `java.*` type.
+- The public API uses Kotlin, Okio and kotlinx-serialization types only. It uses no `java.*` type.
 - `BundleExporter`, `BundleImporter` and `BundleValidator` take a `FileSystem`. The default is the system file system.
 - `BundleExporter` takes a `Clock`. Swift always uses the current time. The parameter makes tests repeatable.
 - The adapters that use the current time take a `now` parameter with a default value.

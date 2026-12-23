@@ -5,11 +5,12 @@ Spec §1.1 gives the rules. This document says how the Kotlin library applies th
 
 ## Pipeline
 
-- **Write:** record → `JsonElement` → `JsonValue` → canonical text → UTF-8 bytes.
+- **Write:** record → `JsonValue` → canonical text → UTF-8 bytes.
 - **Read:** bytes → strict parser → `JsonValue` → record.
 
 One writer produces every byte: native records, `ext`, the manifest, and signed tombstones.
-`kotlinx-serialization-json` parses the text and maps records. It never writes the final text.
+`kotlinx-serialization-json` parses the text. It never writes the final text.
+An internal codec, `TreeCodec`, maps records to and from `JsonValue`. The kotlinx codec does not fit: it lets a quoted `"5"` fill a number field.
 
 ## `JsonValue`
 
@@ -58,7 +59,7 @@ The JVM implementation uses this method:
 
 All three rounding modes are necessary. `HALF_EVEN` alone can miss a shorter form near powers of two.
 
-I tested a prototype of these rules against both SDKs with 406,211 values: random values, and values at and near every power of two.
+A prototype of these rules ran against both SDKs with 406,211 values: random values, and values at and near every power of two.
 Python matched on all values. Swift differed on 11, for the reason in the table below.
 
 ## Timestamps
@@ -78,13 +79,20 @@ Reject a missing time zone, missing seconds, a space in place of `T`, and dates 
 - The native keys of a record are the names in its serializer descriptor. Optional keys count too.
 - Every other key on the line is foreign. The importer gives the foreign keys to the host as one canonical JSON object.
 - On export, a foreign key never replaces a native key.
+- An `ext` text that is not a JSON object is an error. Swift ignores it, and the data is lost.
 - The key for the `ext` map is the record `id`.
 - `factLink`, `episodeLink`, `preference` and `category` have no id. Use the SHA-256 of their canonical native line without the newline.
 
 ## Strict parsing
 
 Test that the reader rejects trailing commas, comments, and unquoted text.
-The kotlinx parser can keep an unquoted word as a raw literal. The conversion to `JsonValue` must reject each literal that is not a number, `true`, `false` or `null`.
+The kotlinx parser accepts some text that is not JSON. `JsonReader` rejects these cases itself:
+
+- An unquoted word that is not a number, `true`, `false` or `null`, for example `tru`, `01` or `NaN`.
+- A raw control character in a string.
+- A number that is too large for a double, for example `1e999`.
+
+The nesting limit is 512 levels, as in Swift.
 
 ## Known differences
 
