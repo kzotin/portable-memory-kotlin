@@ -1,0 +1,7 @@
+# The copied folders are byte-exact test data. Git must not change their line endings.
+Spec/** -text
+Schemas/** -text
+Conformance/** -text
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

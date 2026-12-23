@@ -63,6 +63,9 @@ Most tests use Okio's `FakeFileSystem`. The symlink, size and fixture tests use 
 
 ## CI
 
+The Python check starts with step 4 of the [roadmap](07-roadmap.md), when Kotlin can write a bundle.
+After a planned change of the public API, run `./gradlew updateKotlinAbi` and commit `library/api/`.
+
 | Job | Work |
 |---|---|
 | JVM | Build and test on Java 17 and on the latest Java that Gradle supports. |

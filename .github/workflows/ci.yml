@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jvm:
+    name: JVM (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Java that the library supports, and the newest that Gradle supports.
+        java: ["17", "27"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Build, test and check the public API
+        run: ./gradlew build checkKotlinAbi
+
+  conformance-data:
+    name: Copied MacPaw folders
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM_COMMIT: 3ab2b418b5dedb5b00f21fac598df7b2a01f5788
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: ours
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: MacPaw/portable-memory
+          ref: ${{ env.UPSTREAM_COMMIT }}
+          path: upstream
+      - name: Compare with the pinned commit
+        run: |
+          for folder in Spec Schemas Conformance; do
+            diff -r "upstream/$folder" "ours/$folder"
+          done
+      - name: Verify the checksums of each bundle
+        working-directory: ours
+        run: |
+          find Conformance -name CHECKSUMS -print0 |
+            while IFS= read -r -d '' list; do
+              (cd "$(dirname "$list")" && sha256sum --strict -c CHECKSUMS)
+            done

@@ -3,7 +3,7 @@
 Do the steps in this order. Start a step only when the step before it is done.
 
 - [x] **1. Write the specs.** These documents.
-- [ ] **2. Set up the project.** Git, the Gradle wrapper, the multiplatform build with a JVM target, CI, and the MIT license. Copy `Spec/`, `Schemas/` and `Conformance/` with the MacPaw notice.
+- [x] **2. Set up the project.** Git, the Gradle wrapper, the multiplatform build with a JVM target, CI, and the MIT license. Copy `Spec/`, `Schemas/` and `Conformance/` with the MacPaw notice.
   *Done when CI builds an empty library and checks the copied folders.*
 - [ ] **3. Build the core.** `JsonValue`, the canonical writer, the reader, timestamps, hashes, records, `Interop`.
   *Done when all canonical JSON vectors and the number tests pass.*
