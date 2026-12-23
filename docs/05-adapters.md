@@ -38,6 +38,8 @@ An item without an id gets a random id with the prefix `ep_`, except in the tran
 - `expiration_date` can be a date without a time. Read it as midnight UTC.
 - Put each unknown key in `metadata` as `mem0_<key>`. Never replace a key that exists. Skip `null`.
 - Write nested values as canonical JSON.
+- Keep the strings in `categories` and skip other values, as Swift does. Python drops the whole list.
+- Read a time without a zone as UTC, as Python does. Swift uses the current time.
 - Ignore graph `relations` at the mapping level. The unknown-key rule keeps them only when they are inside a memory item.
 
 ## ChatGPT
@@ -55,6 +57,7 @@ An item without an id gets a random id with the prefix `ep_`, except in the tran
 - Input: pairs of a path and the file content. One file gives one episode.
 - Parse the front matter between two `---` lines with a small built-in parser. Do not add a YAML library.
 - If the front matter does not end, use the whole file as the text.
+- Skip a file with front matter and no text, as Swift does.
 - The id is `name` from the front matter, or the file name without `.md`.
 - The summary is `description`, or the first line with text, or the name.
 - Add `claude_role = index` for `MEMORY.md` and `CLAUDE.md`.

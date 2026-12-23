@@ -1356,3 +1356,42 @@ public final class io/github/kzotin/portablememory/ValidationResult {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/kzotin/portablememory/adapters/ClaudeAdapter {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/adapters/ClaudeAdapter;
+	public final fun parseEpisodes (Ljava/util/List;Lkotlin/time/Instant;)Ljava/util/List;
+	public static synthetic fun parseEpisodes$default (Lio/github/kzotin/portablememory/adapters/ClaudeAdapter;Ljava/util/List;Lkotlin/time/Instant;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class io/github/kzotin/portablememory/adapters/ClaudeMemoryFile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/kzotin/portablememory/adapters/ClaudeMemoryFile;
+	public static synthetic fun copy$default (Lio/github/kzotin/portablememory/adapters/ClaudeMemoryFile;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/kzotin/portablememory/adapters/ClaudeMemoryFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kzotin/portablememory/adapters/Mem0Adapter {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/adapters/Mem0Adapter;
+	public final fun parseEpisodes (Ljava/lang/String;Lkotlin/time/Instant;)Ljava/util/List;
+	public static synthetic fun parseEpisodes$default (Lio/github/kzotin/portablememory/adapters/Mem0Adapter;Ljava/lang/String;Lkotlin/time/Instant;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class io/github/kzotin/portablememory/adapters/OpenAIAdapter {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/adapters/OpenAIAdapter;
+	public final fun parseEpisodes (Ljava/lang/String;Lkotlin/time/Instant;)Ljava/util/List;
+	public static synthetic fun parseEpisodes$default (Lio/github/kzotin/portablememory/adapters/OpenAIAdapter;Ljava/lang/String;Lkotlin/time/Instant;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class io/github/kzotin/portablememory/adapters/TransferTextAdapter {
+	public static final field INSTANCE Lio/github/kzotin/portablememory/adapters/TransferTextAdapter;
+	public final fun parseEpisodes (Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;)Ljava/util/List;
+	public static synthetic fun parseEpisodes$default (Lio/github/kzotin/portablememory/adapters/TransferTextAdapter;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;ILjava/lang/Object;)Ljava/util/List;
+	public final fun renderText (Ljava/util/List;Z)Ljava/lang/String;
+	public static synthetic fun renderText$default (Lio/github/kzotin/portablememory/adapters/TransferTextAdapter;Ljava/util/List;ZILjava/lang/Object;)Ljava/lang/String;
+}
+
