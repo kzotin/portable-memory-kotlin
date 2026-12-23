@@ -15,7 +15,7 @@ Do the steps in this order. Start a step only when the step before it is done.
   *Done when the transfer fixture matches and the 26 adapter tests pass.*
 - [x] **7. Add the Open Memory Protocol adapter.**
   *Done when its fixture matches in both directions and its 16 tests pass.*
-- [ ] **8. Prepare 0.1.0.** API docs, a README, a sample store, the changelog, the publish setup, the Android smoke test.
+- [x] **8. Prepare 0.1.0.** API docs, a README, a sample store, the changelog, the publish setup, the Android smoke test.
   *Done when a local Maven publish works in a sample project.*
 
 ## Needs the owner's approval

@@ -30,6 +30,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Build, test and check the public API
         run: ./gradlew build checkKotlinAbi
+      - name: Run the sample, build the API docs and try the publish setup
+        run: ./gradlew :sample:run :library:publishAllPublicationsToBuildRepository
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: MacPaw/portable-memory

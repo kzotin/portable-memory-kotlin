@@ -119,6 +119,10 @@ class FixtureTest {
         val manifest = assertNotNull(BundleValidator().validate(bundle).manifest)
         assertEquals(ConformanceLevel.L0, manifest.conformanceLevel)
         assertEquals(mapOf("episode" to 1L, "example.note" to 1L, "tombstone" to 1L), manifest.counts)
+        assertEquals(listOf("tombstones"), manifest.capabilities)
+        val listed = Repository.text(bundle / "CHECKSUMS").trim().lines().map { it.substringAfterLast(' ') }
+        assertEquals(listed, manifest.files.map { it.path })
+        assertFalse("manifest.json" in listed)
         val store = reexport(bundle, checksums = false)
         assertEquals(setOf("ep_tea"), store.ids(MemKind.EPISODE))
         assertEquals(setOf("ep_old"), store.tombstonedTargetIDs())

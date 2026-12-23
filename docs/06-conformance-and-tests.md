@@ -31,21 +31,22 @@ Do not compare signature bytes. Different Ed25519 libraries can give different v
 
 ## Swift test map
 
-Port all 100 Swift tests. Keep each Swift name in Kotlin, without the `test` prefix, so that a reader can compare the two suites.
+Each of the 100 Swift tests has a Kotlin test. Most keep the Swift name without the `test` prefix, so that a reader can compare the two suites.
+Some Kotlin suites need real files or the shared fixtures, so the split is different:
 
 | Swift suite | Tests | Kotlin suite |
 |---|---|---|
-| `PortableMemoryTests` | 18 | `PortableMemoryTest` |
+| `PortableMemoryTests` | 18 | `PortableMemoryTest`, `SigningTest`, `TimestampsTest`, `RealFilesTest`, `InteropTest`, `FixtureTest` |
 | `OMPAdapterTests` | 16 | `OMPAdapterTest` |
-| `TransferTextAdapterTests` | 14 | `TransferTextAdapterTest` |
+| `TransferTextAdapterTests` | 14 | `TransferTextAdapterTest`, `TransferFixtureTest` |
 | `AdapterTests` | 12 | `AdapterTest` |
-| `ManifestV11Tests` | 12 | `ManifestV11Test` |
-| `ProvenanceTests` | 8 | `ProvenanceTest` |
-| `ExtAllKindsTests` | 6 | `ExtAllKindsTest` |
+| `ManifestV11Tests` | 12 | `ManifestV11Test`, `FixtureTest`, `TransferFixtureTest` |
+| `ProvenanceTests` | 8 | `ProvenanceTest`, `AdapterTest`, `TransferTextAdapterTest`, `FixtureTest` |
+| `ExtAllKindsTests` | 6 | `InteropTest`, `FixtureTest` |
 | `CoverageTests` | 5 | `CoverageTest` |
 | `ConformanceVectorsTests` | 3 | `ConformanceVectorsTest` |
-| `ManifestDiagnosticsTests` | 3 | `ManifestDiagnosticsTest` |
-| `MinimalBundleTests` | 3 | `MinimalBundleTest` |
+| `ManifestDiagnosticsTests` | 3 | `FixtureTest` |
+| `MinimalBundleTests` | 3 | `FixtureTest` |
 
 ## Extra Kotlin tests
 
@@ -72,5 +73,6 @@ After a planned change of the public API, run `./gradlew updateKotlinAbi` and co
 | Python check | Kotlin writes sample bundles. `mem validate` from the pinned Python SDK checks them. |
 | Fixtures | `sha256sum -c CHECKSUMS` on each bundle. A check shows that the copied folders match the pinned commit. |
 | API | The public API matches the committed API file. |
+| Sample | The sample runs. The API docs and a local Maven publish build. |
 
-Before each release, run a smoke test on an Android emulator with API 26: export, import, sign, verify.
+Before each release, start an Android emulator with API 26 and run `scripts/android_smoke.sh`. It runs the sample: export, sign, verify, import, delete.

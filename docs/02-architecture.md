@@ -11,6 +11,8 @@ portable-memory-kotlin/
     src/commonTest/        most tests, on Okio's in-memory file system
     src/jvmMain/           the platform code
     src/jvmTest/           tests on real files, vectors, schemas
+  sample/                  a small app with its own store
+  scripts/                 the Python check and the Android smoke test
 ```
 
 The Maven artifact is `io.github.kzotin:portable-memory`.
@@ -33,7 +35,7 @@ The JVM jar has Java 17 bytecode and runs on Android 8 (API 26) and later.
 | Bouncy Castle `bcprov-jdk18on` | 1.87 | Ed25519, JVM only |
 
 Test dependencies: `kotlin-test`, `kotlinx-coroutines-test`, `okio-fakefilesystem`, and a JSON Schema validator.
-The build uses Kotlin 2.5.0 and Gradle 9.9.4.
+The build uses Kotlin 2.5.0 and Gradle 9.9.4. Dokka 2.3.1 makes the API docs. The Vanniktech plugin 0.37.0 does the Maven publish.
 
 **Why Bouncy Castle.** The format carries raw 32-byte keys. The Java API has no direct way to get the public key from a raw private key. Bouncy Castle has one, and it also works on old Android versions.
 

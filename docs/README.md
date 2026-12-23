@@ -5,7 +5,7 @@ The library has feature parity with the Swift SDK and writes the same data bytes
 
 **Primary spec:** https://github.com/MacPaw/portable-memory/blob/main/Spec/portable-memory-spec.md
 
-Status: work in progress. The [roadmap](07-roadmap.md) shows which steps are done.
+Status: version 0.1.0 is ready, but not published. The [roadmap](07-roadmap.md) shows the steps and what needs an approval.
 
 ## Sources
 
