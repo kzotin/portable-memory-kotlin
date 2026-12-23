@@ -30,6 +30,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Build, test and check the public API
         run: ./gradlew build checkKotlinAbi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: MacPaw/portable-memory
+          ref: 3ab2b418b5dedb5b00f21fac598df7b2a01f5788
+          path: build/python-sdk
+      - name: Validate the Kotlin bundles with the Python SDK
+        run: |
+          for bundle in library/build/sample-bundles/*.mem; do
+            PYTHONPATH=build/python-sdk python3 -m portable_memory.cli validate "$bundle"
+          done
 
   conformance-data:
     name: Copied MacPaw folders

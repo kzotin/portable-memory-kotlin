@@ -41,6 +41,9 @@ kotlin {
             implementation(libs.coroutines.test)
             implementation(libs.okio.fakefilesystem)
         }
+        jvmTest.dependencies {
+            implementation(libs.json.schema.validator)
+        }
     }
 }
 
@@ -51,4 +54,8 @@ tasks.withType<Test>().configureEach {
     inputs.dir(root.dir("Conformance")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(root.dir("Schemas")).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("portablememory.root", root.asFile.absolutePath)
+    // The tests write sample bundles here. CI checks them with the Python SDK.
+    val samples = layout.buildDirectory.dir("sample-bundles")
+    outputs.dir(samples).withPropertyName("sampleBundles")
+    systemProperty("portablememory.samples", samples.get().asFile.absolutePath)
 }

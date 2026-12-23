@@ -7,7 +7,7 @@ Do the steps in this order. Start a step only when the step before it is done.
   *Done when CI builds an empty library and checks the copied folders.*
 - [x] **3. Build the core.** `JsonValue`, the canonical writer, the reader, timestamps, hashes, records, `Interop`.
   *Done when all canonical JSON vectors and the number tests pass.*
-- [ ] **4. Build bundle I/O.** The store interface, path safety, exporter, importer, validator, manifest diagnostics.
+- [x] **4. Build bundle I/O.** The store interface, path safety, exporter, importer, validator, manifest diagnostics.
   *Done when the 1.0, 1.1, 1.2 and minimal fixtures pass, and Python validates a Kotlin bundle.*
 - [ ] **5. Add trust features.** Signatures, tombstone rules for all kinds, the Evidence Pack.
   *Done when `signed.mem` verifies, a changed copy fails, and the L2 tests pass.*
