@@ -1,5 +1,9 @@
 # Portable Memory for Kotlin
 
+> [!WARNING]
+> This project is experimental. It is not battle-tested, and we do not recommend it for production use.
+> The implementation replicates [Portable Memory for Swift](https://github.com/MacPaw/portable-memory-swift).
+
 This library reads and writes `.mem` bundles, the [Portable Memory](https://github.com/MacPaw/portable-memory) format.
 A bundle moves the memory of an AI assistant from one app to another.
 The library has feature parity with the [Swift SDK](https://github.com/MacPaw/portable-memory-swift) and writes the same data bytes.
