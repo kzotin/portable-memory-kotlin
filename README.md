@@ -1,7 +1,7 @@
 # Portable Memory for Kotlin
 
 > [!WARNING]
-> This project is experimental. It is not battle-tested, and we do not recommend it for production use.
+> This project is experimental. It is not battle-tested, and not recommended for production use.
 > The implementation replicates [Portable Memory for Swift](https://github.com/MacPaw/portable-memory-swift).
 
 This library reads and writes `.mem` bundles, the [Portable Memory](https://github.com/MacPaw/portable-memory) format.
